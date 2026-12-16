@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 14, 2026 at 01:18 PM
+-- Generation Time: Dec 16, 2026 at 04:08 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -62,7 +62,8 @@ INSERT INTO `catatan` (`id_catatan`, `id_pengguna`, `judul_catatan`, `isi_catata
 (54, 2, 'Kosakata Bahasa Inggris Baru', '<h3>Phrasal Verbs</h3><ul><li><strong>Figure out:</strong> Memahami atau menemukan solusi</li><li><strong>Carry on:</strong> Melanjutkan sesuatu</li><li><strong>Look into:</strong> Menyelidiki lebih lanjut</li></ul>', 'Akademik', '2026-12-11 09:50:00'),
 (55, 3, 'Ide Konten Media Sosial', '<p>Topik edukasi singkat seputar <em>web development</em>:</p><ol><li>Perbedaan HTML, CSS, dan JavaScript</li><li>Cara kerja REST API sederhana</li><li>Tips memilih palet warna aplikasi</li></ol>', 'Kreatif', '2026-12-11 10:20:45'),
 (56, 2, 'Catatan Rapat Panitia Natal', '<h3>Pembagian Seksi Acara</h3><p>Seksi acara bertanggung jawab menyusun susunan liturgi dan pujian, sedangkan seksi konsumsi menyiapkan <strong>snack kotak</strong> untuk 150 jemaat.</p>', 'Umum', '2026-12-11 10:55:00'),
-(57, 3, 'Evaluasi Tidur & Pola Makan', '<p>Minggu ini pola tidur sudah membaik, rata-rata tidur pukul <strong>22.30 WITA</strong>. Perlu mengurangi konsumsi kopi setelah pukul 16.00 agar kualitas tidur lebih nyenyak.</p>', 'Kesehatan', '2026-12-11 11:20:00');
+(57, 3, 'Evaluasi Tidur & Pola Makan', '<p>Minggu ini pola tidur sudah membaik, rata-rata tidur pukul <strong>22.30 WITA</strong>. Perlu mengurangi konsumsi kopi setelah pukul 16.00 agar kualitas tidur lebih nyenyak.</p>', 'Kesehatan', '2026-12-11 11:20:00'),
+(58, 2, 'Prinsip Utama UI/UX', '<h2>Ingat ✅</h2><ol><li>Prinsip-prinsip Shneiderman\'s Eight Golden Rules</li><li>Prinsip 10 Heuristik Nielsen </li><li>Integrasikan rich texs editor pada catatan </li></ol>', 'Pengembangan', '2026-12-14 17:47:17');
 
 -- --------------------------------------------------------
 
@@ -150,7 +151,8 @@ INSERT INTO `data_mata_kuliah` (`id_data_mata_kuliah`, `id_pengguna`, `hari`, `k
 (10, 2, 'Senin', 'PBSE-010', 'Psikologi Belajar', 'Dr. Christine Takarina Meitty Manoppo, M.AP | Ameliani Dienira Barahama, S.Pd., M.Pd', '196711111993032001 | 199603062', '081248879745 | 08232', 2, '13:00:00', '14:40:00', 'https://chat.whatsapp.com/F7OYZ5KFgUrC0GQTiC7Ten?s=cl&p=a&iam=2', 'https://classroom.google.com/u/0/c/ODcwMDMxNjkyNjM5', 'https://chat.whatsapp.com/Csopgk2vpYrCmG097GB9Ws?s=cl&p=a&iam=2'),
 (11, 2, 'Senin', 'PPSE-011', 'Pengantar Pendidikan', 'Dr. Olivia Eunike Selvie Liando, ST, M.Sc, M.Pd', '198202032006042001', '082291744292', 2, '15:09:00', '16:40:00', NULL, NULL, NULL),
 (12, 2, 'Senin', 'BPSE-012', 'Belajar dan Pembelajaran', 'Dr. Christine Takarina Meitty Manoppo, M.AP | Merriam Modeong, S.Pd., M.Pd', '196711111993032001 | 199112172', '081248879745 | 08218', 2, '09:00:00', '10:40:00', NULL, NULL, 'https://chat.whatsapp.com/BKcyQnsTyPw63sbFG1U1Oh?s=cl&p=a&iam=2'),
-(13, 2, 'Selasa', 'PKSE-013', 'Pengkajian Kurikulum', 'Dr. Johan Reimon Batmetan, S.Pd., MT', '198304172009121004', '082292373989', 2, '10:00:00', '11:40:00', NULL, NULL, NULL);
+(13, 2, 'Selasa', 'PKSE-013', 'Pengkajian Kurikulum', 'Dr. Johan Reimon Batmetan, S.Pd., MT', '198304172009121004', '082292373989', 2, '10:00:00', '11:40:00', NULL, NULL, NULL),
+(15, 4, 'Selasa', 'UXTEST', 'Temporary class reminder', NULL, NULL, NULL, 1, '01:55:29', '02:55:29', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -179,25 +181,10 @@ CREATE TABLE `pengguna` (
 --
 
 INSERT INTO `pengguna` (`id_pengguna`, `nama_lengkap`, `nama_panggilan`, `jenis_kelamin`, `email`, `kata_sandi`, `peran`, `status_verifikasi`, `gambar_profil`, `token_ingat_saya`, `dibuat_pada`, `pertanyaan_keamanan`, `jawaban_keamanan_hash`) VALUES
-(1, 'Admin Studitman', 'Admin Studit', 'Laki-laki', 'admin@studitman.com', '$2y$10$CtDEmKTlG11/ajcBtdl/IeWd/wDWcy4sAz9ut4GgVi7XKbp0aZ4i6', 'admin', 'terverifikasi', 'profil_1_20261212051603_481154e1.png', 'cd5f2f94ad0a126e07d0e8a97f1e4236659c0be2e0f21a5bd41699d858a35481', '2026-11-25 06:04:33', 'Apa nama tempat lahir anda sesuai KK', '$2y$10$F57kQr5GWQG/lqP4bxLveuzi0tb0Eva5ZrkAglWct3OI5OanKCW66'),
-(2, 'Berlin Septenus Zalukhu', 'Berlin SZ', 'Laki-laki', 'berlinzal02@gmail.com', '$2y$10$kfHnm9MQP3MLbdW.xPdlxu4QWdAW5w1PNw0USnxXVr5x5rI3XW646', 'Mahasiswa', 'terverifikasi', 'profil_2_20261202192904_e6924ffc.jpg', '81c8451d548826b5c02a2e5f2f87ae18c3d6c2390e8c4e7c643bb5d7c33616f2', '2026-11-25 09:41:26', 'Siapa nama ayah anda?', '$2y$10$7C5H5uvkbfIkrbFb8pOhPeNLnDWy4dhXZMV9lMiG8DQx.OUPkUviy'),
-(3, 'Walterus Gea', 'XIWAL', 'Laki-laki', 'walterganteng1@gmail.com', '$2y$10$oj6OgVLYZKPszEp0g08IrOyfx62iIyakYzu96d8HiNomvBu18FZPu', 'pengguna', 'terverifikasi', 'profil_3_20261203145910_9ce99dab.jpg', '6b475f042ff14190288d8910febfeed8c4410c3c939970d66dce8e2c7ca2d5bf', '2026-12-03 06:38:52', NULL, NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `preferensi_notifikasi`
---
-
-CREATE TABLE `preferensi_notifikasi` (
-  `id_pengguna` int(11) NOT NULL,
-  `tugas` tinyint(1) NOT NULL DEFAULT 1,
-  `jadwal` tinyint(1) NOT NULL DEFAULT 0,
-  `keuangan` tinyint(1) NOT NULL DEFAULT 0,
-  `pengingat` enum('none','1d','3h','both') NOT NULL DEFAULT '1d',
-  `diperbarui_pada` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`id_pengguna`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(1, 'Admin Studitman', 'Admin Studit', 'Laki-laki', 'admin@studitman.com', '$2y$10$CtDEmKTlG11/ajcBtdl/IeWd/wDWcy4sAz9ut4GgVi7XKbp0aZ4i6', 'admin', 'terverifikasi', 'profil_1_20261212051603_481154e1.png', '407708480f93d58b10f43b70b22f9a3416fe8a9887668ef6542cb2d0fb0f347c', '2026-11-25 06:04:33', 'Apa nama tempat lahir anda sesuai KK', '$2y$10$F57kQr5GWQG/lqP4bxLveuzi0tb0Eva5ZrkAglWct3OI5OanKCW66'),
+(2, 'Berlin Septenus Zalukhu', 'Berlin SZ', 'Laki-laki', 'berlinzal02@gmail.com', '$2y$10$kfHnm9MQP3MLbdW.xPdlxu4QWdAW5w1PNw0USnxXVr5x5rI3XW646', 'Mahasiswa', 'terverifikasi', 'profil_2_20261202192904_e6924ffc.jpg', '9cb2a197d7330742d46ffa550050a6274f9f2aaf6371231af9ef7396ad79863d', '2026-11-25 09:41:26', 'Siapa nama ayah anda?', '$2y$10$7C5H5uvkbfIkrbFb8pOhPeNLnDWy4dhXZMV9lMiG8DQx.OUPkUviy'),
+(3, 'Walterus Gea', 'XIWAL', 'Laki-laki', 'walterganteng1@gmail.com', '$2y$10$oj6OgVLYZKPszEp0g08IrOyfx62iIyakYzu96d8HiNomvBu18FZPu', 'pengguna', 'terverifikasi', 'profil_3_20261203145910_9ce99dab.jpg', '6b475f042ff14190288d8910febfeed8c4410c3c939970d66dce8e2c7ca2d5bf', '2026-12-03 06:38:52', NULL, NULL),
+(4, 'UX validation fixture', NULL, NULL, 'ux-test-00b9ce8a52ee@example.invalid', '$2y$10$nPWJams/752YlRRPwjneBOcrvNq.Hv08fxJnbCvK23ZqsXXXRU0o.', 'mahasiswa', 'belum', 'default.png', NULL, '2026-12-14 17:25:29', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -217,6 +204,29 @@ CREATE TABLE `pesan_bantuan` (
   `dibuat_pada` datetime NOT NULL DEFAULT current_timestamp(),
   `diperbarui_pada` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `preferensi_notifikasi`
+--
+
+CREATE TABLE `preferensi_notifikasi` (
+  `id_pengguna` int(11) NOT NULL,
+  `tugas` tinyint(1) NOT NULL DEFAULT 1,
+  `jadwal` tinyint(1) NOT NULL DEFAULT 0,
+  `keuangan` tinyint(1) NOT NULL DEFAULT 0,
+  `pengingat` enum('none','1d','3h','both') NOT NULL DEFAULT '1d',
+  `diperbarui_pada` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `preferensi_notifikasi`
+--
+
+INSERT INTO `preferensi_notifikasi` (`id_pengguna`, `tugas`, `jadwal`, `keuangan`, `pengingat`, `diperbarui_pada`) VALUES
+(2, 1, 1, 0, '1d', '2026-12-16 14:45:40'),
+(4, 1, 1, 1, 'both', '2026-12-14 17:25:29');
 
 -- --------------------------------------------------------
 
@@ -329,7 +339,10 @@ INSERT INTO `transaksi` (`id_transaksi`, `id_pengguna`, `jenis_transaksi`, `sumb
 (39, 2, 'keluar', 'DANA', 'Pengeluaran', 9000.00, 'Catat uang keluar', '2026-12-13 19:57:00'),
 (40, 2, 'keluar', 'Tunai / Dompet Fisik', 'Pengeluaran', 9000.00, 'Catat uang keluar', '2026-12-13 19:57:00'),
 (41, 2, 'keluar', 'DANA', 'Pengeluaran', 7000.00, 'Uang kebersihan kost', '2026-12-14 09:33:00'),
-(42, 2, 'keluar', 'Tunai / Dompet Fisik', 'Pengeluaran', 66000.00, 'Catat uang keluar', '2026-12-14 18:56:00');
+(42, 2, 'keluar', 'Tunai / Dompet Fisik', 'Pengeluaran', 66000.00, 'Catat uang keluar', '2026-12-14 18:56:00'),
+(43, 4, 'keluar', 'Tunai / Dompet Fisik', 'Makan', 10000.00, 'Temporary transaction reminder', '2026-12-15 01:25:29'),
+(45, 2, 'keluar', 'Tunai / Dompet Fisik', 'Makan', 20000.00, 'Catat uang keluar', '2026-12-15 20:41:00'),
+(46, 2, 'keluar', 'Tunai / Dompet Fisik', 'Makan', 5000.00, 'Catat uang keluar', '2026-12-16 20:14:00');
 
 -- --------------------------------------------------------
 
@@ -359,9 +372,10 @@ CREATE TABLE `tugas` (
 
 INSERT INTO `tugas` (`id_tugas`, `id_pengguna`, `nama_mata_kuliah`, `prioritas`, `deskripsi_tugas`, `tipe_tugas`, `tenggat_waktu`, `tautan_sumber_tugas`, `gambar_keterangan_tugas`, `nama_grup`, `tautan_grup`, `status_pengerjaan`, `dibuat_pada`) VALUES
 (2, 2, 'Pemrograman Berbasis Objek', 'sedang', 'Buatkan flayer untuk Aplikasi SiProNote', 'kelompok', '2026-12-16 23:59:00', NULL, NULL, 'Kelompok Pemrograman Berbasis Objek', 'https://chat.whatsapp.com/CWsq1f6j1Lf9RAGu9n8Au8?s=cl&p=a&iam=2', 'belum_selesai', '2026-12-02 14:39:07'),
-(3, 2, 'Business Process Modeling', 'sedang', 'Buat artikel dengan template EduTIK sinta 5', 'kelompok', '2026-12-13 23:59:00', NULL, NULL, 'Kelompok Business Process Modeling', 'https://chat.whatsapp.com/GlD2QNofPON5j9x5Zdo1We?s=cl&p=a&iam=2', 'belum_selesai', '2026-12-02 14:40:37'),
+(3, 2, 'Business Process Modeling', 'sedang', 'Buat artikel dengan template EduTIK sinta 5', 'kelompok', '2026-12-15 23:59:00', NULL, NULL, 'Kelompok Business Process Modeling', 'https://chat.whatsapp.com/GlD2QNofPON5j9x5Zdo1We?s=cl&p=a&iam=2', 'belum_selesai', '2026-12-02 14:40:37'),
 (6, 3, 'BETON 1', 'sedang', 'Menggambar kaki beton rumah menggunkan autocad', 'mandiri', '2026-12-03 14:55:00', NULL, NULL, NULL, NULL, 'belum_selesai', '2026-12-03 06:47:55'),
-(9, 2, 'Interaksi Manusia dan Komputer', 'sedang', 'UAS pada hari Kamis', 'kelompok', '2026-12-16 23:59:00', NULL, 'tgs_b32be99f015ee0021a59.png', 'Kelompok Interaksi Manusia dan Komputer', 'https://chat.whatsapp.com/FgMcWkdUeEwK3e6uJ92ApR?s=cl&p=a&iam=2', 'belum_selesai', '2026-12-10 23:01:06');
+(9, 2, 'Interaksi Manusia dan Komputer', 'sedang', 'UAS pada hari Kamis', 'kelompok', '2026-12-16 23:59:00', NULL, 'tgs_b32be99f015ee0021a59.png', 'Kelompok Interaksi Manusia dan Komputer', 'https://chat.whatsapp.com/FgMcWkdUeEwK3e6uJ92ApR?s=cl&p=a&iam=2', 'belum_selesai', '2026-12-10 23:01:06'),
+(19, 4, 'UX validation test', 'sedang', 'Temporary task reminder', 'mandiri', '2026-12-15 02:25:29', NULL, NULL, NULL, NULL, 'belum_selesai', '2026-12-14 17:25:29');
 
 --
 -- Indexes for dumped tables
@@ -401,6 +415,12 @@ ALTER TABLE `pesan_bantuan`
   ADD PRIMARY KEY (`id_pesan`),
   ADD KEY `idx_pengguna_dibuat` (`id_pengguna`,`dibuat_pada`),
   ADD KEY `idx_status_pesan` (`status_pesan`);
+
+--
+-- Indexes for table `preferensi_notifikasi`
+--
+ALTER TABLE `preferensi_notifikasi`
+  ADD PRIMARY KEY (`id_pengguna`);
 
 --
 -- Indexes for table `reset_kata_sandi`
@@ -446,7 +466,7 @@ ALTER TABLE `tugas`
 -- AUTO_INCREMENT for table `catatan`
 --
 ALTER TABLE `catatan`
-  MODIFY `id_catatan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
+  MODIFY `id_catatan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT for table `data_dosen`
@@ -458,13 +478,13 @@ ALTER TABLE `data_dosen`
 -- AUTO_INCREMENT for table `data_mata_kuliah`
 --
 ALTER TABLE `data_mata_kuliah`
-  MODIFY `id_data_mata_kuliah` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id_data_mata_kuliah` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `pengguna`
 --
 ALTER TABLE `pengguna`
-  MODIFY `id_pengguna` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_pengguna` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `pesan_bantuan`
@@ -488,19 +508,19 @@ ALTER TABLE `riwayat_penyelesaian_tugas`
 -- AUTO_INCREMENT for table `simpan_pinjam`
 --
 ALTER TABLE `simpan_pinjam`
-  MODIFY `id_simpan_pinjam` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_simpan_pinjam` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `transaksi`
 --
 ALTER TABLE `transaksi`
-  MODIFY `id_transaksi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+  MODIFY `id_transaksi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
 
 --
 -- AUTO_INCREMENT for table `tugas`
 --
 ALTER TABLE `tugas`
-  MODIFY `id_tugas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id_tugas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- Constraints for dumped tables
