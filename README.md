@@ -4,7 +4,7 @@
 
 ## Latar Belakang & Target Pengguna
 * **Latar Belakang:** Mahasiswa sering menghadapi kesulitan ketika jadwal kuliah, tenggat tugas, catatan perkuliahan, dan pengeluaran/pemasukan harian tersebar di berbagai aplikasi atau catatan terpisah.
-* **Target Pengguna:** Mahasiswa sebagai pengguna utama untuk mengatur jadwal, tugas, catatan, dan keuangan pribadi, serta peran pendukung/admin untuk mengelola bantuan/FAQ dan data sistem.
+* **Target Pengguna:** Mahasiswa PTIK UNIMA sebagai pengguna utama untuk mengatur jadwal, tugas, catatan, dan keuangan pribadi, serta peran pendukung/admin untuk mengelola bantuan/FAQ dan data sistem.
 
 ## Fitur Utama
 * **Autentikasi & Keamanan Akun:** Registrasi, login, logout, dan pemulihan sandi (`autentikasi/`).
@@ -31,6 +31,6 @@
 5. Akses aplikasi melalui browser di `http://localhost/studitman1/`.
 
 ## Anggota Kelompok
-* [Beriln Septenus Zalukhu] — [25208057]
-* [Walterus Gea] — [25208061]
-* [Gabriel Kindangen Albert Rumangkang] — [25208005]
+* Beriln Septenus Zalukhu — 25208057
+* Walterus Gea — 25208061
+* Gabriel Kindangen Albert Rumangkang — 25208005
