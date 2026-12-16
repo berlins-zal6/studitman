@@ -1,0 +1,129 @@
+.ux-more-link {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: .9rem;
+    padding: .65rem .8rem;
+    color: #334155;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.ux-more-link i {
+    width: 1.1rem;
+    color: #1d4ed8;
+    text-align: center;
+}
+
+#uxFloatingActions {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.ux-more-sheet {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+    #uxFloatingActions {
+        bottom: 1.5rem;
+    }
+
+    nav[aria-label="Navigasi utama"] [data-ux-more],
+    nav[aria-label="Navigasi cepat"] [data-ux-more] {
+        display: none;
+    }
+}
+
+html[data-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/70,
+html[data-theme="dark"] .bg-white\/75,
+html[data-theme="dark"] .bg-white\/85,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-50\/40,
+html[data-theme="dark"] .bg-slate-50\/50,
+html[data-theme="dark"] .bg-slate-50\/60,
+html[data-theme="dark"] .bg-slate-50\/80,
+html[data-theme="dark"] .bg-slate-100 {
+    background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700 {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+    color: #a7b3c5 !important;
+}
+
+html[data-theme="dark"] [class*="border-slate-"],
+html[data-theme="dark"] .border-white {
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] input:not([type="radio"]):not([type="checkbox"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .ux-more-link {
+    background: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] #uxMoreMenu > div,
+html[data-theme="dark"] #uxSearchDialog > div,
+html[data-theme="dark"] #uxQuickMenu {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] #uxSearchInput {
+    background: transparent !important;
+}
+
+html[data-theme="dark"] .text-\[10px\],
+html[data-theme="dark"] .text-\[11px\] {
+    color: #a7b3c5;
+}
+
+@media (max-width: 1023px) {
+    nav[aria-label="Navigasi utama"],
+    nav[aria-label="Navigasi cepat"] {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1023px) {
+    nav[aria-label="Navigasi utama"] > div,
+    nav[aria-label="Navigasi cepat"] > div {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* Tailwind's text-xs is 12px; enforce the same floor for remaining tiny labels. */
+.text-\[10px\],
+.text-\[11px\] {
+    font-size: max(.75rem, 12px) !important;
+}
